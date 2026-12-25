@@ -2,6 +2,9 @@
 
 A modular dense visual SLAM system using deep learning for depth estimation and ORB-SLAM concepts for tracking.
 
+Research implementation accompanying **vEMB-SLAM: An Efficient Embedded Monocular SLAM Framework for 3D Mapping and Semantic Segmentation**, presented at ICHORA 2025, Ankara, Türkiye.
+Paper: [DOI 10.1109/ICHORA65333.2025.11017274](https://doi.org/10.1109/ICHORA65333.2025.11017274).
+
 ## Features
 - **Depth Estimation:** Supports ZoeDepth, MiDaS, and Metric3D models
 - **Visual Odometry:** ORB feature tracking + PnP pose estimation
@@ -52,10 +55,10 @@ vEMB-SLAM/
 ### 1. Create Conda Environment
 ```bash
 conda env create -f envs/environment.yml
-conda activate slam
+conda activate slam_project
 ```
 
-For Jetson Nano:
+For Jetson Nano (historical configuration; fresh ARM/JetPack installation has not been re-verified):
 ```bash
 conda env create -f envs/jetson-env.yml
 ```
@@ -65,7 +68,7 @@ conda env create -f envs/jetson-env.yml
 pip install -r requirements.txt
 ```
 
-**Note:** You may need to install PyTorch and Open3D separately based on your CUDA version.
+**Note:** These environment files are historical snapshots with platform-specific pins. A clean installation has not been re-verified; choose PyTorch and Open3D builds appropriate for your platform and CUDA version. The unpinned pip requirements may change packages installed by Conda.
 
 ## Usage
 
@@ -177,7 +180,7 @@ SLAM outputs are saved in `logs/log_YYYYMMDD_HHMMSS/`:
 
 **Import Errors:** Make sure you're in the conda environment:
 ```bash
-conda activate slam
+conda activate slam_project
 ```
 
 **CUDA Out of Memory:** Reduce `voxel_size` or use `nano_segmentation: true`
@@ -188,7 +191,14 @@ conda activate slam
 
 ## Citation
 
-If you use this code, please cite the relevant papers:
+If you use vEMB-SLAM, please cite the associated paper:
+
+A. Dönmez, B. Köseoğlu, M. Araç, and S. Günel,
+"vEMB-SLAM: An Efficient Embedded Monocular SLAM Framework for 3D Mapping and Semantic Segmentation,"
+7th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA), 2025.
+DOI: [10.1109/ICHORA65333.2025.11017274](https://doi.org/10.1109/ICHORA65333.2025.11017274).
+
+Please also acknowledge the relevant underlying models:
 - ZoeDepth: [arXiv:2302.12288](https://arxiv.org/abs/2302.12288)
 - Metric3D: [arXiv:2307.10984](https://arxiv.org/abs/2307.10984)
 - PointNet++: [arXiv:1706.02413](https://arxiv.org/abs/1706.02413)
